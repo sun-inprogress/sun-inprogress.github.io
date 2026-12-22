@@ -3,7 +3,7 @@
   try{
     const id=new URLSearchParams(location.search).get('id');
     if(!/^[0-9a-f-]{36}$/.test(id || ''))throw new Error('文章不存在');
-    const response=await fetch('data/articles/'+encodeURIComponent(id)+'.json');if(!response.ok)throw new Error('文章不存在或已删除');const article=await response.json();
+    const response=await fetch('/data/articles/'+encodeURIComponent(id)+'.json');if(!response.ok)throw new Error('文章不存在或已删除');const article=await response.json();
     title.textContent=article.title;document.title=article.title+' · 文章';document.querySelector('#articleInfo').textContent=article.date+' · '+article.category+' · '+article.minutes+' min';
     if(article.cover){const cover=document.querySelector('#articleCover');cover.src=article.cover;cover.alt=article.title;cover.hidden=false;}
     const body=document.querySelector('#articleBody');

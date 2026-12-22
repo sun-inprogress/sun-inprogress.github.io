@@ -1,20 +1,19 @@
 if (window.__SITE_DATA__?.profile) {
-  for (const lang of ['zh','en']) {
-    const data=profileData[lang], p=window.__SITE_DATA__.profile;
-    if(p.name){data.site.logo='SUN · IN PROGRESS';data.hero.title='Hi, '+p.name;data.footer.copy='© '+new Date().getFullYear();}
-    if(p.slogan)data.hero.slogan=p.slogan;
-    if(p.intro)data.hero.desc=p.intro;
-    if(p.about)data.about.body=p.about;
+  const data = profileData.zh, p = window.__SITE_DATA__.profile;
+  if (p.name) {
+    data.site.logo = 'SUN · IN PROGRESS';
+    data.hero.title = homeGreeting(p.name);
+    data.footer.copy = '© ' + new Date().getFullYear();
   }
+  if (p.slogan) data.hero.slogan = p.slogan;
+  if (p.intro) data.hero.desc = p.intro;
+  if (p.about) data.about.body = p.about;
 }
-const state = {
-  lang: "zh",
-};
 
 const $ = (selector) => document.querySelector(selector);
 
 const t = (path) =>
-  path.split(".").reduce((value, key) => value?.[key], profileData[state.lang]) || "";
+  path.split(".").reduce((value, key) => value?.[key], profileData.zh) || "";
 
 const renderLinkedList = (selector, items) => {
   const target = $(selector);
@@ -26,7 +25,7 @@ const renderArticles = () => {
   const target = $("#articleList");
   if (!target) return;
 
-  target.innerHTML = profileData[state.lang].articles.items
+  target.innerHTML = profileData.zh.articles.items
     .map((item) => {
       const isImagePath = /\.(png|jpe?g|webp|gif)$/iu.test(item.image || "");
       const thumbClass = isImagePath ? "" : item.image || "";
@@ -49,7 +48,7 @@ const renderProjects = () => {
   const target = $("#projectGrid");
   if (!target || window.__SITE_DATA__) return;
 
-  target.innerHTML = profileData[state.lang].projects.items
+  target.innerHTML = profileData.zh.projects.items
     .map(
       (item) => `
         <a class="project-card" href="#">
@@ -65,13 +64,13 @@ const renderFriends = () => {
   const target = $("#friendGrid");
   if (!target) return;
 
-  target.innerHTML = profileData[state.lang].friends.items
+  target.innerHTML = profileData.zh.friends.items
     .map((item) => `<a href="#">${item}</a>`)
     .join("");
 };
 
 const renderCollections = () => {
-  const data = profileData[state.lang];
+  const data = profileData.zh;
   if (!window.__SITE_DATA__) {
     renderLinkedList("#categoryList", data.articles.categories);
     renderLinkedList("#tagList", data.articles.tags);
@@ -81,19 +80,9 @@ const renderCollections = () => {
   renderFriends();
 };
 
-const setLanguage = (lang) => {
-  state.lang = lang;
-  localStorage.setItem("site-lang", lang);
-  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-  const languageLabel = document.querySelector(".lang-toggle .translate-mark");
-  if (languageLabel) languageLabel.textContent = lang === "zh" ? "中文 / EN" : "EN / 中文";
+document.querySelectorAll("[data-i18n]").forEach((node) => {
+  if (node.dataset.i18n === "hero.slogan" && window.__SITE_DATA__?.profile?.slogan) return;
+  node.textContent = t(node.dataset.i18n);
+});
 
-  document.querySelectorAll("[data-i18n]").forEach((node) => {
-    if (node.dataset.i18n === "hero.slogan" && window.__SITE_DATA__?.profile?.slogan) return;
-    node.textContent = t(node.dataset.i18n);
-  });
-
-  renderCollections();
-};
-
-setLanguage(state.lang);
+renderCollections();

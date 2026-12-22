@@ -1,3 +1,8 @@
+function homeGreeting(name) {
+  const displayName = (name || '').trim().replace(/^我是\s*/, '') || '孙文龙';
+  return 'Hi，我是' + displayName;
+}
+
 const profileData = {
   "zh": {
     "site": {
@@ -12,9 +17,9 @@ const profileData = {
       "about": "关于我"
     },
     "hero": {
-      "title": "Hi, 你的昵称",
-      "slogan": "写代码是热爱，写到世界充满爱！",
-      "desc": "你正在浏览一个热爱技术、设计与创意表达的人类主页。这里会持续记录项目、文章、知识笔记和那些认真生活时冒出来的好奇心。"
+      "title": "Hi，我是孙文龙",
+      "slogan": "品牌策划 · 内容创作 · 视觉设计 · AI 实践",
+      "desc": "我是一名 B2B 品牌经理，拥有 8 年品牌与市场经验，深耕物联网、光电子与装备制造领域。我擅长将复杂的产品与技术信息转化为客户易懂的品牌内容，并通过视觉设计、市场活动与 AI 工作流，提升品牌传播与销售支持效率。"
     },
     "articles": {
       "jump": "我写的文章",
@@ -118,7 +123,7 @@ const profileData = {
       "about": "About"
     },
     "hero": {
-      "title": "Hi, Your Name",
+      "title": "Hi, I'm Sun Wenlong",
       "slogan": "Code is love, and work leaves love in the world.",
       "desc": "You are viewing the homepage of someone who loves technology, design, and creative expression. This space collects projects, essays, knowledge notes, and sparks of curiosity."
     },
