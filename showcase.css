@@ -106,3 +106,40 @@
   .portfolio-home #about { padding-bottom:34px; }
 }
 @media(prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+
+/* Homepage-only card layout: stable 5:3 canvases, no clipped image stacks. */
+.portfolio-home #portfolioGrid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:28px 20px;
+  align-items:start;
+}
+.portfolio-home #portfolioGrid > a, .portfolio-home #projects .event-category { min-width:0; max-width:100%; }
+.portfolio-home #portfolioGrid .portfolio-category-image {
+  width:100%;
+  max-width:100%;
+  aspect-ratio:5/3;
+  border-radius:16px;
+  background:#f2f3f0;
+  overflow:hidden;
+}
+.portfolio-home #portfolioGrid .home-card-cover { height:auto; object-fit:contain; }
+.portfolio-home #portfolioGrid .category-event-cover { height:auto; min-height:0; }
+.portfolio-home #portfolioGrid .category-event-laptop { width:70%; max-width:80%; flex:0 0 auto; }
+.portfolio-home #portfolioGrid .category-event-laptop img { width:100%; height:auto; display:block; object-fit:contain; }
+.portfolio-home #portfolioGrid .category-event-base { flex:0 0 auto; height:clamp(6px,1.3vw,18px); }
+.portfolio-home #portfolioGrid .portfolio-category-copy { min-width:0; padding-top:12px; }
+.portfolio-home #portfolioGrid .portfolio-category-subtitle { overflow-wrap:anywhere; line-height:1.65; }
+.portfolio-home #projects .event-card-image { width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; }
+@media (max-width: 720px) {
+  .portfolio-home #portfolioGrid { grid-template-columns:minmax(0,1fr); gap:24px; margin-top:24px; }
+  .portfolio-home #portfolioGrid .portfolio-category-image { border-radius:12px; }
+  .portfolio-home #portfolioGrid .portfolio-category-copy { padding-top:10px; }
+  .portfolio-home #portfolioGrid .portfolio-category strong { font-size:18px; line-height:1.4; }
+  .portfolio-home #portfolioGrid .portfolio-category-subtitle { font-size:14px; }
+  .portfolio-home #projects .event-card-image { aspect-ratio:16/9; }
+}
+@media (hover:none) {
+  .portfolio-home #portfolioGrid .portfolio-category:hover .portfolio-category-image { transform:none; box-shadow:none; }
+}
