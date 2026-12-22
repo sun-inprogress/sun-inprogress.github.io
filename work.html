@@ -17,7 +17,7 @@
     .pdf-section h2{font-size:22px;margin:0 0 12px}
     .pdf-links{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
     .pdf-links a{border:1px solid #d9ded9;border-radius:6px;padding:9px 15px;color:#355b48}
-    .pdf-viewer{width:100%;height:min(75vh,850px);min-height:480px;border:1px solid #e2e6e1;border-radius:8px;background:#f5f6f4}
+    .pdf-preview-button{margin:12px 0;display:inline-block;background:#f5f6f4;color:#355b48;border:1px solid #d9ded9;border-radius:6px;padding:12px 18px;cursor:pointer;font:inherit}.pdf-viewer{width:100%;height:min(75vh,850px);min-height:480px;border:1px solid #e2e6e1;border-radius:8px;background:#f5f6f4}
     .work-video{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:contain;background:#111;border-radius:8px;margin:18px 0}.work-video.is-portrait{width:min(100%,42vh);aspect-ratio:9 / 16;margin:18px auto}
     .case-study .case-kicker,.case-study section>span{font-size:12px;letter-spacing:.12em;color:#929a96}
     .case-study h1{margin:14px 0}.case-study .case-lead{font-size:18px;max-width:700px}
@@ -31,15 +31,17 @@
     @media(max-width:600px){.case-columns{grid-template-columns:1fr}.case-study section{padding:30px 0}}
     @media(max-width:600px){.work-detail{margin-top:40px}.pdf-viewer{min-height:420px}}
   </style>
+<link rel="preload" href="/data/works.json" as="fetch" crossorigin="anonymous">
+<script>window.setSiteImage=(img,url,opts={})=>{img.loading=opts.eager?"eager":"lazy";img.decoding="async";img.src=url;return img}</script>
 </head>
 <body>
   <main class="work-detail">
     <a href="/#projects">← 返回作品</a>
     <article>
       <h1 id="title">加载中…</h1><p id="description"></p>
-      <img id="cover" alt="" width="1200" height="900" loading="lazy" decoding="async" hidden><p id="details"></p>
+      <img fetchpriority="low" id="cover" alt="" width="1200" height="900" loading="lazy" decoding="async" hidden><p id="details"></p>
       <div id="gallery" class="work-gallery"></div>
-      <section id="videoSection" class="pdf-section" hidden><h2>视频作品</h2><video id="videoPlayer" class="work-video" controls preload="metadata" playsinline hidden></video><div class="pdf-links"><a id="videoDownload" download hidden>下载视频</a><a id="videoLink" target="_blank" rel="noopener noreferrer" hidden>打开视频链接 ↗</a></div></section>
+      <section id="videoSection" class="pdf-section" hidden><h2>视频作品</h2><video id="videoPlayer" class="work-video" controls preload="none" playsinline hidden></video><div class="pdf-links"><a id="videoDownload" download hidden>下载视频</a><a id="videoLink" target="_blank" rel="noopener noreferrer" hidden>打开视频链接 ↗</a></div></section>
       <section id="pdfSection" class="pdf-section" hidden>
         <h2>作品文件</h2><p id="pdfName"></p>
         <div class="pdf-links"><a id="pdfOpen" target="_blank" rel="noopener">打开 PDF</a><a id="pdfDownload" download>下载 PDF</a></div>
@@ -47,6 +49,6 @@
       </section>
     </article>
   </main>
-  <script defer src="/presentations.js"></script><script defer src="/presentation-mockup.js"></script><script defer src="/brochures.js"></script><script defer src="/brochure-mockup.js"></script><script defer src="/foldout-mockup.js"></script><script defer src="/editorial.js"></script><script defer src="/work.js"></script>
+  <script defer src="/responsive-images.js?v=perf1"></script><script defer src="/presentations.js"></script><script defer src="/presentation-mockup.js?v=perf1"></script><script defer src="/brochures.js"></script><script defer src="/brochure-mockup.js?v=perf1"></script><script defer src="/foldout-mockup.js?v=perf1"></script><script defer src="/editorial.js?v=perf1"></script><script defer src="/work.js?v=perf1"></script>
 </body>
 </html>

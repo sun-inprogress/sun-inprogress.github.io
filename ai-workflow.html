@@ -11,7 +11,7 @@
     <link rel="icon" href="assets/brand-open-circle.svg" />
     <link rel="stylesheet" href="ai-workflow.css?v=shuntian1" />
     <script src="assets/workflow/steps-v1/index.js" defer></script>
-    <script src="ai-workflow.js?v=shuntian1" defer></script>
+    <script src="ai-workflow.js?v=perf1" defer></script>
   </head>
   <body id="top">
     <div class="top">
@@ -39,7 +39,7 @@
             <a href="#workflow" class="black">我的工作流</a><a href="#cases">看实际案例</a>
           </div>
         </div>
-        <img
+        <img decoding="async"
           src="assets/workflow/profile.webp"
           width="1000"
           height="750"
@@ -279,7 +279,7 @@
           <div class="grid">
             <div>
               <a class="pic sitepic" href="index.html" aria-label="浏览个人网站首页"
-                ><img loading="lazy" src="assets/workflow/home.webp" alt="孙文龙个人网站首页" /></a
+                ><img fetchpriority="low" decoding="async" loading="lazy" src="assets/workflow/home.webp" alt="孙文龙个人网站首页" /></a
               ><small>网站搭建　 /　个人作品集</small>
               <h3>从设计页面到独立上线</h3>
               <p>我规划栏目和阅读顺序，借助 AI 编写页面代码，再用手机检查图片和导航，完成部署。</p>
@@ -287,10 +287,10 @@
             <div>
               <button class="pic deck-cover" type="button" aria-label="放大预览顺天装备企业介绍 PPT" aria-haspopup="dialog">
                 <span class="deck-pages" aria-hidden="true">
-                  <span><img loading="lazy" src="assets/presentations/shuntian/cover.webp" alt="" /></span>
-                  <span><img loading="lazy" src="assets/presentations/shuntian/cover.webp" alt="" /></span>
-                  <span><img loading="lazy" src="assets/presentations/shuntian/cover.webp" alt="" /></span>
-                  <span><img loading="lazy" src="assets/presentations/shuntian/cover.webp" alt="" /></span>
+                  <span><img fetchpriority="low" decoding="async" loading="lazy" src="assets/presentations/shuntian/cover.webp" alt="" /></span>
+                  <span><img fetchpriority="low" decoding="async" loading="lazy" src="assets/presentations/shuntian/cover.webp" alt="" /></span>
+                  <span><img fetchpriority="low" decoding="async" loading="lazy" src="assets/presentations/shuntian/cover.webp" alt="" /></span>
+                  <span><img fetchpriority="low" decoding="async" loading="lazy" src="assets/presentations/shuntian/cover.webp" alt="" /></span>
                 </span>
               </button>
               <small>演示设计　 /　顺天装备企业介绍</small>
@@ -299,7 +299,7 @@
             </div>
             <div>
               <button class="pic still" type="button" aria-label="播放《光伏装机首次超过煤电，储能的买家怎么变了？》">
-                <img loading="lazy" src="assets/workflow/storage-title.webp" alt="储能的买家怎么变了？" /><i>▶　01:01</i></button
+                <img fetchpriority="low" decoding="async" loading="lazy" src="assets/workflow/storage-title.webp" alt="储能的买家怎么变了？" /><i>▶　01:01</i></button
               ><small>动画制作　 /　储能的买家怎么变了？</small>
               <h3>从行业数据到解说动画</h3>
               <p>我把行业数据拆成 10 个分镜，借助 AI 编排数字和图层动画，用 61 秒讲清储能买家的变化。</p>
@@ -363,7 +363,7 @@
         </div>
         <div class="end">
           <div class="inner">
-            <img src="assets/avatar-optimized.webp" loading="lazy" alt="" />
+            <img fetchpriority="low" decoding="async" src="/assets/perf/avatar-optimized-480.webp" srcset="/assets/perf/avatar-optimized-480.webp 480w, /assets/perf/avatar-optimized-800.webp 800w, /assets/avatar-optimized.webp 1000w" sizes="(max-width: 700px) 92vw, 900px" loading="lazy" alt="" />
             <div>
               <p>专业经验让我知道什么值得做、怎样才算做好。AI 让我有能力将更多想法付诸实践。</p>
               <span>孙文龙　 /　 SUN · IN PROGRESS</span>

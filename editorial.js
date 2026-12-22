@@ -9,7 +9,7 @@
  window.makeEditorialCover=work=>{
   if(!work?.id?.startsWith('editorial-'))return null;
   const root=document.createElement('div');root.className='editorial-cover'+(work.id==='editorial-irain-time'?' is-magazine':work.layout==='single'?' is-single':'');root.setAttribute('role','img');root.setAttribute('aria-label',work.title+'作品预览');
-  work.images.slice(0,work.id==='editorial-irain-time'?2:work.layout==='single'?1:4).forEach(src=>{const cell=document.createElement('div');cell.className='editorial-cover-cell';const img=document.createElement('img');img.src=src;img.alt='';img.loading='lazy';img.decoding='async';cell.append(img);root.append(cell)});return root;
+  work.images.slice(0,work.id==='editorial-irain-time'?2:work.layout==='single'?1:4).forEach(src=>{const cell=document.createElement('div');cell.className='editorial-cover-cell';const img=document.createElement('img');window.setSiteImage(img,src,{sizes:"(max-width: 700px) 92vw, 400px"});img.alt='';img.loading='lazy';img.decoding='async';cell.append(img);root.append(cell)});return root;
  };
 
 })();

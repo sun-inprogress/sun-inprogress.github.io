@@ -1018,8 +1018,8 @@ main,.home-top .hero,.footer{max-width:calc(100% - 48px)}
 .footer-brand .brand-avatar{width:25px;height:25px;flex-basis:25px}
 
 /* Harmonize the category covers with the video cover's light gray. */
-.portfolio-categories img.portfolio-category-image[src*="brochures/shuntian/open-mockup"]{filter:brightness(1.25)}
-.portfolio-categories img.portfolio-category-image[src*="portfolio-categories/ppt-selected"]{filter:brightness(1.16)}
+.portfolio-categories img.portfolio-category-image[src*="open-mockup"]{filter:brightness(1.25)}
+.portfolio-categories img.portfolio-category-image[src*="ppt-selected"]{filter:brightness(1.16)}
 .portfolio-categories .category-event-cover{background:#f2f3f0}
 
 /* One consistent backdrop; preserve the original artwork and lettering. */

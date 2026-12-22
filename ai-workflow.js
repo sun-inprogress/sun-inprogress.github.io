@@ -326,7 +326,10 @@ function displayImage(item) {
   }
 }
 function warmGroup(label) {
-  for (const item of workflows[label]) prepareImage(item.image);
+  const connection = navigator.connection;
+  if (connection?.saveData || /2g|3g/.test(connection?.effectiveType || "")) return;
+  const target = workflows[label][label === current ? Math.min(index + 1, workflows[label].length - 1) : 0];
+  if (target) prepareImage(target.image);
 }
 function controls(selector, labels, select) {
   const group = find(selector);
@@ -379,23 +382,13 @@ find("#next").onclick = () => {
   find(".steps").scrollIntoView({ block: "start" });
 };
 render();
-warmGroup(current);
 tabs.forEach((button, i) => {
   const warm = () => warmGroup(labels[i]);
   for (const event of ["pointerenter", "focus", "pointerdown"]) {
     button.addEventListener(event, warm, { once: true });
   }
 });
-// Leave the hero's bandwidth alone and limit speculative traffic on metered connections.
-const connection = navigator.connection;
-if ("IntersectionObserver" in window && !connection?.saveData && !/2g/.test(connection?.effectiveType)) {
-  const near = new IntersectionObserver(entries => {
-    if (!entries.some(e => e.isIntersecting)) return;
-    near.disconnect();
-    labels.forEach(warmGroup);
-  }, { rootMargin: "550px 0px" });
-  near.observe(find("#workflow"));
-}
+// No speculative download of all workflow groups on page load.
 const dialog = find("dialog"),
   preview = find("#preview");
 function openViewer(title) {

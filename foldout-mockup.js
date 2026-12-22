@@ -19,7 +19,7 @@
   }
   const file=images[work?.id];if(!file)return null;
   const root=document.createElement('div');root.className='foldout-mockup foldout-generated';root.setAttribute('role','img');root.setAttribute('aria-label',work.title+'折页样机，完整原图见详情');
-  const img=document.createElement('img');img.className='foldout-generated-image';img.src='/assets/foldouts/'+file;img.alt='';img.loading='lazy';img.decoding='async';
+  const img=document.createElement('img');img.className='foldout-generated-image';window.setSiteImage(img,'/assets/foldouts/'+file,{sizes:location.pathname.endsWith("/work.html")?"(max-width: 700px) 92vw, 900px":"(max-width: 700px) 92vw, 500px"});img.alt='';img.loading='lazy';img.decoding='async';
   root.append(img);return root;
  };
 })();
